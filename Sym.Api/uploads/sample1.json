@@ -1,0 +1,449 @@
+{
+  "Name": "Uncertainty of Hydrometer",
+  "Description": "Calibration of Hygrometer Based on Guidance on the computation of calibration uncertainty",
+  "Formula": {
+    "Indices": [
+      11,
+      33,
+      57,
+      75
+    ],
+    "Variables": [
+      {
+        "Distribution": {
+          "Type": "Automatic"
+        },
+        "Format": {
+          "Value": "0.00",
+          "ExpandedUncertainty": "0.00"
+        },
+        "ProofOfCapability": {
+          "Tolerance": 5.0,
+          "CapabilityIndex": 2,
+          "LimitValue": 10.0,
+          "Enabled": false
+        },
+        "ComplianceAssesment": {
+          "DecisionRole": 1,
+          "ToleranceType": 0,
+          "Enabled": false,
+          "LimitsAllowed": false,
+          "LowerLimit": -2.5,
+          "UpperLimit": 2.5
+        },
+        "Type": "Result",
+        "Name": "E_h",
+        "Description": "The error for the unit under calibration",
+        "HasIndex": true,
+        "Index": 11
+      },
+      {
+        "Distribution": {
+          "Type": "Normal"
+        },
+        "Format": {
+          "Value": "0.00",
+          "ExpandedUncertainty": "0.00"
+        },
+        "ProofOfCapability": {
+          "Tolerance": 5.0,
+          "CapabilityIndex": 2,
+          "LimitValue": 10.0,
+          "Enabled": false
+        },
+        "ComplianceAssesment": {
+          "DecisionRole": 1,
+          "ToleranceType": 0,
+          "Enabled": false,
+          "LimitsAllowed": false,
+          "LowerLimit": -2.5,
+          "UpperLimit": 2.5
+        },
+        "Type": "Result",
+        "Name": "E_h",
+        "Description": "The error for the unit under calibration",
+        "HasIndex": true,
+        "Index": 33
+      },
+      {
+        "Distribution": {
+          "Type": "Automatic"
+        },
+        "Format": {
+          "Value": "0.00",
+          "ExpandedUncertainty": "0.00"
+        },
+        "ProofOfCapability": {
+          "Tolerance": 5.0,
+          "CapabilityIndex": 2,
+          "LimitValue": 10.0,
+          "Enabled": false
+        },
+        "ComplianceAssesment": {
+          "DecisionRole": 1,
+          "ToleranceType": 0,
+          "Enabled": false,
+          "LimitsAllowed": false,
+          "LowerLimit": -2.5,
+          "UpperLimit": 2.5
+        },
+        "Type": "Result",
+        "Name": "E_h",
+        "Description": "The error for the unit under calibration",
+        "HasIndex": true,
+        "Index": 57
+      },
+      {
+        "Distribution": {
+          "Type": "Automatic"
+        },
+        "Format": {
+          "Value": "0.00",
+          "ExpandedUncertainty": "0.00"
+        },
+        "ProofOfCapability": {
+          "Tolerance": 5.0,
+          "CapabilityIndex": 2,
+          "LimitValue": 10.0,
+          "Enabled": false
+        },
+        "ComplianceAssesment": {
+          "DecisionRole": 1,
+          "ToleranceType": 0,
+          "Enabled": false,
+          "LimitsAllowed": false,
+          "LowerLimit": -2.5,
+          "UpperLimit": 2.5
+        },
+        "Type": "Result",
+        "Name": "E_h",
+        "Description": "The error for the unit under calibration",
+        "HasIndex": true,
+        "Index": 75
+      },
+      {
+        "ObservationMethod": 0,
+        "DataType": 0,
+        "UncertaintyEvaluation": 0,
+        "UncertaintyEstimation": 0,
+        "Observations": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Type": "TypeA",
+        "Name": "H_test",
+        "Description": "Under Test value of Humidity at HFP 11 %RH",
+        "HasIndex": true,
+        "Index": 11
+      },
+      {
+        "ObservationMethod": 0,
+        "DataType": 0,
+        "UncertaintyEvaluation": 0,
+        "UncertaintyEstimation": 0,
+        "Observations": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Type": "TypeA",
+        "Name": "H_test",
+        "Description": "Under Test value of Humidity at HFP 33 %RH",
+        "HasIndex": true,
+        "Index": 33
+      },
+      {
+        "ObservationMethod": 0,
+        "DataType": 0,
+        "UncertaintyEvaluation": 0,
+        "UncertaintyEstimation": 0,
+        "Observations": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Type": "TypeA",
+        "Name": "H_test",
+        "Description": "Under Test value of Humidity at HFP 57 %RH",
+        "HasIndex": true,
+        "Index": 57
+      },
+      {
+        "ObservationMethod": 0,
+        "DataType": 0,
+        "UncertaintyEvaluation": 0,
+        "UncertaintyEstimation": 0,
+        "Observations": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Type": "TypeA",
+        "Name": "H_test",
+        "Description": "Under Test value of Humidity at HFP 75 %RH",
+        "HasIndex": true,
+        "Index": 75
+      },
+      {
+        "ObservationMethod": 0,
+        "DataType": 0,
+        "UncertaintyEvaluation": 0,
+        "UncertaintyEstimation": 0,
+        "Observations": [
+          0.0,
+          0.0
+        ],
+        "Type": "TypeA",
+        "Name": "H_ref",
+        "Description": "Reference value of Humidity at HFP 11%RH",
+        "HasIndex": true,
+        "Index": 11
+      },
+      {
+        "ObservationMethod": 0,
+        "DataType": 0,
+        "UncertaintyEvaluation": 0,
+        "UncertaintyEstimation": 0,
+        "Observations": [
+          0.0,
+          0.0
+        ],
+        "Type": "TypeA",
+        "Name": "H_ref",
+        "Description": "Reference value of Humidity at HFP 33%RH",
+        "HasIndex": true,
+        "Index": 33
+      },
+      {
+        "ObservationMethod": 0,
+        "DataType": 0,
+        "UncertaintyEvaluation": 0,
+        "UncertaintyEstimation": 0,
+        "Observations": [
+          0.0,
+          0.0
+        ],
+        "Type": "TypeA",
+        "Name": "H_ref",
+        "Description": "Reference value of Humidity at HFP 57%RH",
+        "HasIndex": true,
+        "Index": 57
+      },
+      {
+        "ObservationMethod": 0,
+        "DataType": 0,
+        "UncertaintyEvaluation": 0,
+        "UncertaintyEstimation": 0,
+        "Observations": [
+          0.0,
+          0.0
+        ],
+        "Type": "TypeA",
+        "Name": "H_ref",
+        "Description": "Reference value of Humidity at HFP 75%RH",
+        "HasIndex": true,
+        "Index": 75
+      },
+      {
+        "UncertaintyEstimation": {
+          "Distribution": {
+            "CoverageProbability": 95.45,
+            "CoverageFactor": 2.0,
+            "Type": "Normal",
+            "Value": 0.0,
+            "Uncertainty": 2.0
+          },
+          "Type": "ExpandedUncertainty"
+        },
+        "Type": "TypeB",
+        "Name": "DH_cal_ref",
+        "Description": "The uncertainty due to the reference standard calibration is part of the calibration report",
+        "HasIndex": true,
+        "Index": 11
+      },
+      {
+        "UncertaintyEstimation": {
+          "Distribution": {
+            "CoverageProbability": 95.45,
+            "CoverageFactor": 2.0,
+            "Type": "Normal",
+            "Value": 0.0,
+            "Uncertainty": 2.0
+          },
+          "Type": "ExpandedUncertainty"
+        },
+        "Type": "TypeB",
+        "Name": "DH_cal_ref",
+        "Description": "The uncertainty due to the reference standard calibration is part of the calibration report",
+        "HasIndex": true,
+        "Index": 33
+      },
+      {
+        "UncertaintyEstimation": {
+          "Distribution": {
+            "CoverageProbability": 95.45,
+            "CoverageFactor": 2.0,
+            "Type": "Normal",
+            "Value": 0.0,
+            "Uncertainty": 2.0
+          },
+          "Type": "ExpandedUncertainty"
+        },
+        "Type": "TypeB",
+        "Name": "DH_cal_ref",
+        "Description": "The uncertainty due to the reference standard calibration is part of the calibration report",
+        "HasIndex": true,
+        "Index": 57
+      },
+      {
+        "UncertaintyEstimation": {
+          "Distribution": {
+            "CoverageProbability": 95.45,
+            "CoverageFactor": 2.0,
+            "Type": "Normal",
+            "Value": 0.0,
+            "Uncertainty": 2.0
+          },
+          "Type": "ExpandedUncertainty"
+        },
+        "Type": "TypeB",
+        "Name": "DH_cal_ref",
+        "Description": "The uncertainty due to the reference standard calibration is part of the calibration report",
+        "HasIndex": true,
+        "Index": 75
+      },
+      {
+        "UncertaintyEstimation": {
+          "Distribution": {
+            "RelErrorOfUncertainty": 0.0,
+            "Type": "Rectangular",
+            "Value": 0.0,
+            "Uncertainty": 0.1155
+          },
+          "Type": "ProbabilityDistribution"
+        },
+        "Type": "TypeB",
+        "Name": "DH_drift_ref",
+        "Description": "the drift values between successive calibrations",
+        "HasIndex": false,
+        "Index": -1
+      },
+      {
+        "UncertaintyEstimation": {
+          "Distribution": {
+            "RelErrorOfUncertainty": 0.0,
+            "Type": "Rectangular",
+            "Value": 0.0,
+            "Uncertainty": 0.005774
+          },
+          "Type": "ProbabilityDistribution"
+        },
+        "Type": "TypeB",
+        "Name": "DH",
+        "Description": "",
+        "HasIndex": false,
+        "Index": -1
+      },
+      {
+        "UncertaintyEstimation": {
+          "Distribution": {
+            "RelErrorOfUncertainty": 0.0,
+            "Type": "Rectangular",
+            "Value": 0.0,
+            "Uncertainty": 0.05774
+          },
+          "Type": "ProbabilityDistribution"
+        },
+        "Type": "TypeB",
+        "Name": "DH_repro_ref",
+        "Description": "components are estimated from the reference calibration reports",
+        "HasIndex": false,
+        "Index": -1
+      },
+      {
+        "UncertaintyEstimation": {
+          "Distribution": {
+            "RelErrorOfUncertainty": 0.0,
+            "Type": "Rectangular",
+            "Value": 0.0,
+            "Uncertainty": 0.002887
+          },
+          "Type": "ProbabilityDistribution"
+        },
+        "Type": "TypeB",
+        "Name": "DH_res_ref",
+        "Description": "The resolution of the working references",
+        "HasIndex": false,
+        "Index": -1
+      },
+      {
+        "UncertaintyEstimation": {
+          "Distribution": {
+            "RelErrorOfUncertainty": 0.0,
+            "Type": "Rectangular",
+            "Value": 0.0,
+            "Uncertainty": 0.05774
+          },
+          "Type": "ProbabilityDistribution"
+        },
+        "Type": "TypeB",
+        "Name": "DH_hys_ref",
+        "Description": "components are estimated from the reference calibration reports",
+        "HasIndex": false,
+        "Index": -1
+      },
+      {
+        "UncertaintyEstimation": {
+          "Distribution": {
+            "RelErrorOfUncertainty": 0.0,
+            "Type": "Rectangular",
+            "Value": 0.0,
+            "Uncertainty": 0.05774
+          },
+          "Type": "ProbabilityDistribution"
+        },
+        "Type": "TypeB",
+        "Name": "DH_salt_stab",
+        "Description": "Stability of Salt- Solution (HFP)",
+        "HasIndex": false,
+        "Index": -1
+      },
+      {
+        "UncertaintyEstimation": {
+          "Distribution": {
+            "RelErrorOfUncertainty": 0.0,
+            "Type": "Rectangular",
+            "Value": 0.0,
+            "Uncertainty": 0.05774
+          },
+          "Type": "ProbabilityDistribution"
+        },
+        "Type": "TypeB",
+        "Name": "DH_salt_hom",
+        "Description": "homogenity of Salt- Solution (HFP)",
+        "HasIndex": false,
+        "Index": -1
+      },
+      {
+        "UncertaintyEstimation": {
+          "Distribution": {
+            "RelErrorOfUncertainty": 0.0,
+            "Type": "Rectangular",
+            "Value": 0.0,
+            "Uncertainty": 0.002887
+          },
+          "Type": "ProbabilityDistribution"
+        },
+        "Type": "TypeB",
+        "Name": "DH_res_UUT",
+        "Description": "The resolution of the UUT",
+        "HasIndex": false,
+        "Index": -1
+      }
+    ],
+    "Formules": [
+      "E_h =H_test-H_ref+DH_cal_ref+DH_drift_ref+DH+DH_repro_ref+DH_res_ref+DH_hys_ref+DH_salt_stab+DH_salt_hom+DH_res_UUT"
+    ]
+  }
+}
