@@ -6,10 +6,9 @@ using System.Threading.Tasks;
 
 namespace Sym.Domain.Entities
 {
-    public class ModelParameterData
+    public class FormulaParameter
     {
-        public string Id { get; set; }
-        public string Name { get; set; }
-        public dynamic Value { get; set; }
+        public Parameter Parameter { get; set; }
+        public double Coefficient { get; set; }
     }
 }

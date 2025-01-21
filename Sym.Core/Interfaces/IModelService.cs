@@ -7,8 +7,10 @@ using System.Threading.Tasks;
 
 namespace Sym.Core.Interfaces
 {
-    public interface IModelFormulaService
+    public interface IModelService
     {
-        Task<string> CalculateFormulaAsync(string formula, Dictionary<string, dynamic> parameters);
+        Task<bool> Validate(Model model);
+        Task<Model> CalculateGUF(Model model);
+        Task<Model> CalculateBudget(Model model);
     }
 }

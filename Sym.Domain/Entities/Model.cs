@@ -8,11 +8,12 @@ namespace Sym.Domain.Entities
 {
     public class Model
     {
-        public string Id { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
-        public List<ModelParameter> Parameters { get; set; }
-        public List<ModelFormula> Formula { get; set; }
+        public List<Parameter> Parameters { get; set; }
+        public List<Formula> Formules { get; set; }
+        public List<Result> Results { get; set; }
+
 
     }
 }

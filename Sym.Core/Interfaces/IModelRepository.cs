@@ -9,10 +9,9 @@ namespace Sym.Core.Interfaces
 {
     public interface IModelRepository
     {
-        Task<Model> GetModelByIdAsync(string id);
-        Task<IEnumerable<Model>> GetAllModelsAsync();
+        Task<Model> GetModelByIdAsync(string name);
         Task AddModelAsync(Model model);
         Task UpdateModelAsync(Model model);
-        Task DeleteModelAsync(string id);
+        Task DeleteModelAsync(string name);
     }
 }

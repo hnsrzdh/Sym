@@ -7,33 +7,67 @@ using System.Threading.Tasks;
 using Sym.Core.Interfaces;
 using Sym.Domain.Entities;
 
+using Sym.Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
+using Sym.Infrastructure.Persistence.Entities;
+using Sym.Infrastructure.Persistence;
+
 namespace Sym.Infrastructure.Repositories
 {
     public class ModelRepository : IModelRepository
     {
-        public Task AddModelAsync(Model model)
+        private readonly SymDbContext _dbContext;
+        private readonly IModelMapper _modelMapper;
+
+        public ModelRepository(SymDbContext dbContext, IModelMapper modelMapper) 
         {
-            throw new NotImplementedException();
+            _dbContext = dbContext;
+            _modelMapper = modelMapper;
         }
 
-        public Task DeleteModelAsync(string id)
+        public async Task AddModelAsync(Model model)
         {
-            throw new NotImplementedException();
-        }
+            var entity =(ModelEntity) _modelMapper.MapToEntity(model);
 
-        public Task<IEnumerable<Model>> GetAllModelsAsync()
-        {
-            throw new NotImplementedException();
+            _dbContext.Models.Add(entity);
+            await _dbContext.SaveChangesAsync();
         }
-
-        public Task<Model> GetModelByIdAsync(string id)
+        public async Task DeleteModelAsync(string name)
         {
-            throw new NotImplementedException();
+            var entity = _dbContext.Models.Where(p=>p.Name == name).FirstOrDefault();
+            if (entity == null)
+                throw new KeyNotFoundException($"model with 'name={name}' was not found.");
+
+            _dbContext.Models.Remove(entity);
+            await _dbContext.SaveChangesAsync();
         }
-
-        public Task UpdateModelAsync(Model model)
+        public async Task<Model> GetModelByIdAsync(string name)
         {
-            throw new NotImplementedException();
+            var entity = await _dbContext.Models.Where(p => p.Name == name)
+                .Include(p1=>p1.Formules)
+                .Include(p2=>p2.Parameters).ThenInclude(s2=>s2.Data)
+                .Include(p3=>p3.Results).ThenInclude(s3=>s3.Data)
+                .SingleOrDefaultAsync();
+
+            if (entity == null)
+                throw new KeyNotFoundException($"model with 'name={name}' was not found.");
+
+            var model = _modelMapper.MapToDomain(entity);
+            return model;
+        }
+        public async Task UpdateModelAsync(Model model)
+        {
+            var entity = await _dbContext.Models.Where(p => p.Name == model.Name)
+                .Include(p1 => p1.Formules)
+                .Include(p2 => p2.Parameters).ThenInclude(s2 => s2.Data)
+                .Include(p3 => p3.Results).ThenInclude(s3 => s3.Data)
+                .SingleOrDefaultAsync();
+
+            if (entity == null)
+                throw new KeyNotFoundException($"model with 'name={model.Name}' was not found.");
+
+            _modelMapper.MapToEntity(model, entity);
+            await _dbContext.SaveChangesAsync();
         }
     }
 }

@@ -17,14 +17,9 @@ namespace Sym.Core.UseCases
             _modelRepository = modelRepository;
         }
 
-        public async Task<Model> GetModelByIdAsync(string id)
+        public async Task<Model> GetModelByNameAsync(string name)
         {
-            return await _modelRepository.GetModelByIdAsync(id);
-        }
-
-        public async Task<IEnumerable<Model>> GetAllModelsAsync()
-        {
-            return await _modelRepository.GetAllModelsAsync();
+            return await _modelRepository.GetModelByIdAsync(name);
         }
 
         public async Task AddModelAsync(Model model)
@@ -37,9 +32,9 @@ namespace Sym.Core.UseCases
             await _modelRepository.UpdateModelAsync(model);
         }
 
-        public async Task DeleteModelAsync(string id)
+        public async Task DeleteModelAsync(string name)
         {
-            await _modelRepository.DeleteModelAsync(id);
+            await _modelRepository.DeleteModelAsync(name);
         }
     }
 }

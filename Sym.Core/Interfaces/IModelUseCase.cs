@@ -9,9 +9,9 @@ namespace Sym.Core.Interfaces
 {
     public interface IModelUseCase
 {
-        Task<IEnumerable<Model>> GetAllModelsAsync();
+        Task<Model> GetModelByNameAsync(string name);
         Task AddModelAsync(Model model);
         Task UpdateModelAsync(Model model);
-        Task DeleteModelAsync(string id);
+        Task DeleteModelAsync(string name);
     }
 }

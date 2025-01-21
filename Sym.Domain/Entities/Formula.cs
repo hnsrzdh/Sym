@@ -2,14 +2,21 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace Sym.Domain.Entities
 {
-    public class ModelFormula
+    public class Formula
     {
-        public string Id { get; set; }
+        public int Id { get; set; }
         public string Name { get; set; }
-        public string Formula { get; set; }
+        public string Value { get; set; }
+
+        public string ModelName {  get; set; }
+
+
+
+
     }
 }

@@ -6,12 +6,13 @@ using System.Threading.Tasks;
 
 namespace Sym.Domain.Entities
 {
-    public class ModelParameter
+    public class Parameter
     {
-        public string Id { get; set; }
+        public int Id { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
-        public List<ModelParameterData> Data { get; set; }
+        public List<ParameterData> Data { get; set; }
 
+        public string ModelName {  get; set; }
     }
 }
