@@ -21,6 +21,8 @@ namespace Sym.Core.Mapping
             CreateMap<Model, ModelDTO>();
             CreateMap<Formula, FormulaDTO>();
             CreateMap<Regression, RegressionDTO>();
+            CreateMap<MonteCarloSimulation, MonteCarloSimulationDTO>();
+            CreateMap<MonteCarloSimulationDTO, MonteCarloSimulation>();
 
             CreateMap<TypeResultDTO, TypeResult>();
             CreateMap<TypeResult, TypeResultDTO>();

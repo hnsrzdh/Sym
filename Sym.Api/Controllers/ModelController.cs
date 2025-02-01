@@ -84,6 +84,7 @@ public class ModelController : ControllerBase
                     Value= 0
                 },
             };
+            formula.MonteCarloSimulation=new MonteCarloSimulation { Enabled = false };
             model.Formules.Add(formula);
             model.Regressions = new List<Regression>();
 
@@ -209,6 +210,7 @@ public class ModelController : ControllerBase
                     Value= 0
                 },
             };
+            formula.MonteCarloSimulation = new MonteCarloSimulation { Enabled = true };
             model.Formules.Add(formula);
 
             formula = new Formula();
@@ -323,6 +325,7 @@ public class ModelController : ControllerBase
                     Value= 0
                 },
             };
+            formula.MonteCarloSimulation = new MonteCarloSimulation { Enabled = false };
             model.Formules.Add(formula);
 
             formula = new Formula();
@@ -437,6 +440,7 @@ public class ModelController : ControllerBase
                     Value= 0
                 },
             };
+            formula.MonteCarloSimulation = new MonteCarloSimulation { Enabled = false };
             model.Formules.Add(formula);
 
             formula = new Formula();
@@ -551,9 +555,23 @@ public class ModelController : ControllerBase
                     Value= 0
                 },
             };
+            formula.MonteCarloSimulation = new MonteCarloSimulation { Enabled = false };
             model.Formules.Add(formula);
 
-            model.Regressions = new List<Regression>();
+            model.Regressions = new List<Regression>
+            {
+                new Regression
+                {
+                    Quantities=new List<string>
+                    {
+                        "Htest11", "Htest33", "Htest57", "Htest75"
+                    },
+                    ExpandedUncertainies=new List<string>
+                    {
+                        "EH11", "EH33", "EH57", "EH75"
+                    }
+                },
+            };
 
             var result = _mapper.Map<ModelDTO>(model);
 
@@ -570,13 +588,13 @@ public class ModelController : ControllerBase
             formula.Value = "mx1=1.0007+Dmcal1+Dmdrift1+Drep1+Usensitivity+sqrt(2)*Dresolution+Deccentricity+1.0007*0.0036*(8000.0-8000.0)/(8000.0*8000.0)+(upt)^2*(1.0007*((0.34848*PA-0.009*Phi*exp(0.061*tA))/(273.15+tA)-1.2))^2/8000.0^4+1.0007^2*((0.34848*PA-0.009*Phi*exp(0.061*tA))/(273.15+tA)-1.2)*(((0.34848*PA-0.009*Phi*exp(0.061*tA))/(273.15+tA)-1.2)-2*(1.20-1.2))*(80)^2/8000.0^4";
             formula.Result = new TypeResult
             {
-                Name = "mx20",
+                Name = "mx1",
                 Unit = "mg",
                 Distribution = new DistributionNormal(),
                 CapabilityProof = new TypeResultCapabilityProof 
                 { 
                     Enabled = true,
-                    Tolerance=0,
+                    Tolerance=0.04,
                     Limit=3
                 },
                 ComplianceAssessment = new TypeResultComplianceAssessment
@@ -585,8 +603,8 @@ public class ModelController : ControllerBase
                     DecisionRole= TypeResultDecisionRoles.StringentAcceptance_RelaxedRejection,
                     EnableLowerLimit= true,
                     EnableUpperLimit= true,
-                    LowerLimit=0,
-                    UpperLimit=0
+                    LowerLimit= 0.98,
+                    UpperLimit= 1.02
                 }
             };
             formula.Parameters = new List<TypeInputParameter>{
@@ -661,6 +679,7 @@ public class ModelController : ControllerBase
                     Value= 20
                 },
             };
+            formula.MonteCarloSimulation = new MonteCarloSimulation { Enabled = false };
             model.Formules.Add(formula);
 
             model.Regressions = new List<Regression>();
@@ -692,7 +711,7 @@ public class ModelController : ControllerBase
                 ComplianceAssessment = new TypeResultComplianceAssessment
                 { 
                     Enabled = true,
-                    DecisionRole= TypeResultDecisionRoles.StringentAcceptance_RelaxedRejection,
+                    DecisionRole= TypeResultDecisionRoles.RelaxedAcceptance_StringentRejection,
                     EnableLowerLimit= true,
                     EnableUpperLimit= true,
                     LowerLimit= 0.88,
@@ -754,7 +773,7 @@ public class ModelController : ControllerBase
                     Name="DmrB2",
                     Unit="mg",
                     HalfWidthOfLimit= 0.0005,
-                    Value= 890
+                    Value= 0
                 },
                 new TypeBRectangularProbabilityDistribution
                 {
@@ -799,6 +818,7 @@ public class ModelController : ControllerBase
                     Value= 20
                 },
             };
+            formula.MonteCarloSimulation = new MonteCarloSimulation { Enabled = false };
             model.Formules.Add(formula);
 
             model.Regressions = new List<Regression>();

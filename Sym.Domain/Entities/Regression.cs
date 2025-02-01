@@ -8,8 +8,8 @@ namespace Sym.Domain.Entities
 {
     public class Regression
     {
-        public int Id { get; set; }
-        public List<string> Parameters { get; set; } = new List<string>();
+        public List<string> Quantities { get; set; } = new List<string>();
+        public List<string> ExpandedUncertainies { get; set; } = new List<string>();
         public double Slope { get; set; }
         public double Intercept { get; set; }
 

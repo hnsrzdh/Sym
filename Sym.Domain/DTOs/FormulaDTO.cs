@@ -14,6 +14,7 @@ namespace Sym.Domain.DTOs
         public string Value { get; set; }
         public TypeResultDTO Result { get; set; } = new TypeResultDTO();
         public List<TypeInputParameterDTO> Parameters { get; set; } = new List<TypeInputParameterDTO>();
+        public MonteCarloSimulationDTO MonteCarloSimulation { get; set; } = new MonteCarloSimulationDTO { Enabled = false };
 
     }
 }

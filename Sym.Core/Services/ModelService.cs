@@ -151,25 +151,28 @@ namespace Sym.Core.Services
         {
             foreach (var regression in model.Regressions)
             {
-                if(regression.Parameters.Count==0)
+                if(regression.Quantities.Count==0 ||
+                    regression.ExpandedUncertainies.Count!= regression.Quantities.Count)
                     continue;
 
                 List<double> xs = new List<double>();
                 List<double> ys = new List<double>();
                 int counter = -1;
-                foreach (var pName in regression.Parameters)
+                for (int ii = 0; ii < regression.Quantities.Count; ii++)
                 {
+                    var pName = regression.Quantities[ii];
+                    var uName=regression.ExpandedUncertainies[ii];
                     xs.Add(0);
                     ys.Add(0);
                     counter++;
-                    bool found = false;
+                    bool found1 = false;
                     for (int i = 0; i < model.Formules.Count; i++)
                     {
                         if(pName== model.Formules[i].Result.Name)
                         {
                             xs[counter] = model.Formules[i].Result.Value;
                             ys[counter] = model.Formules[i].Result.ExpandedUncertainty;
-                            found = true;
+                            found1 = true;
                             break;
                         }
                         for (int j = 0; j < model.Formules[i].Parameters.Count; j++)
@@ -182,15 +185,44 @@ namespace Sym.Core.Services
 
                                 xs[counter] = inp.Value;
                                 ys[counter] = inp.StandardUncertainty*inp.Distribution.CoverageFactor;
-                                found = true;
+                                found1 = true;
                                 break;
                             }
                         }
-                        if (found)
+                        if (found1)
                             break;
                     }
-                    if(!found)
+                    bool found2 = false;
+                    for (int i = 0; i < model.Formules.Count; i++)
+                    {
+                        if (uName == model.Formules[i].Result.Name)
+                        {
+                            xs[counter] = model.Formules[i].Result.Value;
+                            ys[counter] = model.Formules[i].Result.ExpandedUncertainty;
+                            found2 = true;
+                            break;
+                        }
+                        for (int j = 0; j < model.Formules[i].Parameters.Count; j++)
+                        {
+                            if (uName == model.Formules[i].Parameters[j].Name)
+                            {
+                                var inp = model.Formules[i].Parameters[j] as TypeInputParameter;
+                                if (inp == null)
+                                    continue;
+
+                                xs[counter] = inp.Value;
+                                ys[counter] = inp.StandardUncertainty * inp.Distribution.CoverageFactor;
+                                found2 = true;
+                                break;
+                            }
+                        }
+                        if (found2)
+                            break;
+                    }
+                    if (!found1)
                         throw new ArgumentException($"parameter with name '{pName}' was not found");
+                    if (!found2)
+                        throw new ArgumentException($"parameter with name '{uName}' was not found");
                 }
 
                 int n = xs.Count;

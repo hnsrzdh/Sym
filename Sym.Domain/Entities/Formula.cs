@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Sym.Domain.DTOs;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,6 +15,7 @@ namespace Sym.Domain.Entities
         public string Value { get; set; }
         public TypeResult Result { get; set; } = new TypeResult();
         public List<TypeInputParameter> Parameters { get; set; } = new List<TypeInputParameter>();
+        public MonteCarloSimulation MonteCarloSimulation { get; set; } = new MonteCarloSimulation { Enabled = false };
 
     }
 }
