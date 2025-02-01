@@ -1,4 +1,9 @@
-﻿using Sym.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 namespace Sym.Domain.DTOs
 {
@@ -7,7 +12,8 @@ namespace Sym.Domain.DTOs
         public int Id { get; set; }
         public string Name { get; set; }
         public string Value { get; set; }
+        public TypeResultDTO Result { get; set; } = new TypeResultDTO();
+        public List<TypeInputParameterDTO> Parameters { get; set; } = new List<TypeInputParameterDTO>();
 
-        public string ModelName {  get; set; }
     }
 }

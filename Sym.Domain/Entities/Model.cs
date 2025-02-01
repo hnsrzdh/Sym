@@ -10,10 +10,8 @@ namespace Sym.Domain.Entities
     {
         public string Name { get; set; }
         public string Description { get; set; }
-        public List<Parameter> Parameters { get; set; }
-        public List<Formula> Formules { get; set; }
-        public List<Result> Results { get; set; }
-
+        public List<Formula> Formules { get; set; } = new List<Formula>();
+        public List<Regression> Regressions { get; set; } = new List<Regression>();
 
     }
 }

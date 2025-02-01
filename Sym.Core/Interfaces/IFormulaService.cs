@@ -9,7 +9,6 @@ namespace Sym.Core.Interfaces
 {
     public interface IFormulaService
     {
-        Task<List<FormulaParameter>> ExtractParameters(Model model, Formula formula);
-        Task<bool> IsParametersExist(List<FormulaParameter> formula, List<Parameter> calculatedParameters);
+        Task<Formula> Evaluate(Formula formula);
     }
 }

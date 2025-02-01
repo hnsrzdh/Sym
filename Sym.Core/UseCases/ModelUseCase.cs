@@ -8,6 +8,51 @@ using System.Threading.Tasks;
 
 namespace Sym.Core.UseCases
 {
+    public class School
+    {
+        public string Name {  get; set; }
+        public string Description { get; set; }
+        public List<Classroom> Classrooms { get; set; }
+        
+    }
+
+    public class Classroom
+    {
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public Teacher Teacher { get; set; }
+        public List<Student> Students { get; set; }
+
+    }
+    public class Teacher
+    {
+        public string Name { get; set; }
+        public string LName { get; set; }
+        public string Age { get; set; }
+
+    }
+    public abstract class Student
+    {
+        public string Name { get; set; }
+        public string LName { get; set; }
+
+    }
+    public class Grad1Student : Student
+    {
+        public string Team {  get; set; }
+    }
+    public class Grad2Student : Student
+    {
+        public string Team { get; set; }
+
+    }
+    public class Grad3Student : Student {
+        public string Team { get; set; }
+    }
+
+
+
+
     public class ModelUseCase:IModelUseCase
     {
         private readonly IModelRepository _modelRepository;
