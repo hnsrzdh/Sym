@@ -8,10 +8,8 @@ using System.Threading.Tasks;
 namespace Sym.Core.Interfaces
 {
     public interface IModelUseCase
-{
-        Task<Model> GetModelByNameAsync(string name);
-        Task AddModelAsync(Model model);
-        Task UpdateModelAsync(Model model);
-        Task DeleteModelAsync(string name);
+    {
+        Task<Model> CalculateGUF(Model model);
+        Task<Model> CalculateRegression(Model model);
     }
 }

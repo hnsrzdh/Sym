@@ -1,7 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Sym.Core.Interfaces;
 using Sym.Core.Mapping;
-using Sym.Core.Services;
 using Sym.Core.UseCases;
 using System;
 using System.Text.Json.Serialization.Metadata;
@@ -18,9 +17,8 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 builder.Services.AddControllers();
 
 builder.Services.AddAutoMapper(typeof(MappingProfile).Assembly);
-//builder.Services.AddScoped<IModelUseCase, ModelUseCase>();
-builder.Services.AddScoped<IModelService, ModelService>();
-builder.Services.AddScoped<IFormulaService, FormulaService>();
+builder.Services.AddScoped<IModelUseCase, ModelUseCase>();
+builder.Services.AddScoped<IFormulaUseCase, FormulaUseCase>();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

@@ -1,5 +1,4 @@
 ﻿using MathNet.Numerics.Distributions;
-using Sym.Core.UseCases;
 using Sym.Domain.DTOs;
 using Sym.Domain.Entities;
 using System;

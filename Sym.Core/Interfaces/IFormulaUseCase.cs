@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Sym.Core.Interfaces
 {
-    public interface IFormulaService
+    public interface IFormulaUseCase
     {
         Task<Formula> Evaluate(Formula formula);
     }

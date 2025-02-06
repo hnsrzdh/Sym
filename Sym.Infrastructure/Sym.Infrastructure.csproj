@@ -25,8 +25,4 @@
     <ProjectReference Include="..\Sym.Domain\Sym.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Repositories\" />
-  </ItemGroup>
-
 </Project>

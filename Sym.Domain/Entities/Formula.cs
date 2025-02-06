@@ -13,6 +13,7 @@ namespace Sym.Domain.Entities
         public int Id { get; set; }
         public string Name { get; set; }
         public string Value { get; set; }
+        public List<string> SubValues { get; set; } = new List<string>();
         public TypeResult Result { get; set; } = new TypeResult();
         public List<TypeInputParameter> Parameters { get; set; } = new List<TypeInputParameter>();
         public MonteCarloSimulation MonteCarloSimulation { get; set; } = new MonteCarloSimulation { Enabled = false };

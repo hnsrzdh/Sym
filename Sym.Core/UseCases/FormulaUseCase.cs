@@ -12,17 +12,32 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Expression = org.mariuszgromada.math.mxparser.Expression;
-namespace Sym.Core.Services
+
+namespace Sym.Core.UseCases
 {
-    public class FormulaService:IFormulaService
+    public class FormulaUseCase:IFormulaUseCase
     {
-        public FormulaService()
+        public FormulaUseCase()
         {
         }
 
         public async Task<Formula> Evaluate(Formula formula)
         {
             string expressionString = formula.Value.Split('=')[1];
+            for (int i = 0; i < formula.SubValues.Count; i++)
+            {
+                string sub1 = formula.SubValues[i].Split('=')[0].Trim(); 
+                string sub2 = formula.SubValues[i].Split('=')[1].Trim();
+                expressionString = expressionString.Replace(sub1, sub2);
+            }
+            for (int i = 0; i < formula.SubValues.Count; i++)
+            {
+                string sub1 = formula.SubValues[i].Split('=')[0].Trim();
+                string sub2 = formula.SubValues[i].Split('=')[1].Trim();
+                expressionString = expressionString.Replace(sub1, sub2);
+            }
+
+
             Dictionary<string, Argument >  arguments=new Dictionary<string, Argument>();
             //find value
             for (int i = 0; i < formula.Parameters.Count; i++)
@@ -270,6 +285,20 @@ namespace Sym.Core.Services
 
 
             string expressionString = formula.Value.Split('=')[1];
+            for (int i = 0; i < formula.SubValues.Count; i++)
+            {
+                string sub1 = formula.SubValues[i].Split('=')[0].Trim();
+                string sub2 = formula.SubValues[i].Split('=')[1].Trim();
+                expressionString = expressionString.Replace(sub1, sub2);
+            }
+            for (int i = 0; i < formula.SubValues.Count; i++)
+            {
+                string sub1 = formula.SubValues[i].Split('=')[0].Trim();
+                string sub2 = formula.SubValues[i].Split('=')[1].Trim();
+                expressionString = expressionString.Replace(sub1, sub2);
+            }
+
+
             Argument[] arguments = new Argument[formula.Parameters.Count];
             for (int ii = 0; ii < formula.Parameters.Count; ii++)
             {
@@ -293,6 +322,7 @@ namespace Sym.Core.Services
 
             results = results.Order().ToArray();
 
+            formula.MonteCarloSimulation.CoverageFactor = 2;
             formula.MonteCarloSimulation.Value = formula.Result.Value;
             formula.MonteCarloSimulation.Mean = results.Average();
             formula.MonteCarloSimulation.StandardDeviation = Math.Sqrt(results.Sum(v => Math.Pow(v - formula.MonteCarloSimulation.Mean, 2)) / (formula.MonteCarloSimulation.NumSamples - 1));
@@ -300,7 +330,6 @@ namespace Sym.Core.Services
             formula.MonteCarloSimulation.ExpandedUncertainy = formula.MonteCarloSimulation.StandardUncertainy * formula.MonteCarloSimulation.CoverageFactor;
             formula.MonteCarloSimulation.CoverageMin = formula.MonteCarloSimulation.Value - formula.MonteCarloSimulation.ExpandedUncertainy;
             formula.MonteCarloSimulation.CoverageMax = formula.MonteCarloSimulation.Value + formula.MonteCarloSimulation.ExpandedUncertainy;
-            formula.MonteCarloSimulation.CoverageFactor = 2;
             if (formula.Result.CapabilityProof.Enabled)
             {
                 var cp = formula.Result.CapabilityProof;
@@ -320,6 +349,9 @@ namespace Sym.Core.Services
                 formula.MonteCarloSimulation.CompliancePOutside = 100 - formula.MonteCarloSimulation.CompliancePInside;
                 if (formula.MonteCarloSimulation.CompliancePInside >= 51)
                     formula.MonteCarloSimulation.ComplianceAccept = true;
+                else
+                    formula.MonteCarloSimulation.ComplianceAccept = false;
+
             }
             formula.MonteCarloSimulation.Minimum = results.Minimum();
             formula.MonteCarloSimulation.Maximum = results.Maximum();
