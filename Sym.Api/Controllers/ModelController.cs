@@ -85,7 +85,7 @@ public class ModelController : ControllerBase
                     Value= 0
                 },
             };
-            formula.MonteCarloSimulation=new MonteCarloSimulation { Enabled = false };
+            formula.MonteCarloSimulation = new MonteCarloSimulation { Enabled = false };
             model.Formules.Add(formula);
             model.Regressions = new List<Regression>();
 
@@ -107,20 +107,20 @@ public class ModelController : ControllerBase
                 Name = "EH11",
                 Unit = "%RH",
                 Distribution = new DistributionAutomatic(),
-                CapabilityProof = new TypeResultCapabilityProof 
-                { 
+                CapabilityProof = new TypeResultCapabilityProof
+                {
                     Enabled = true,
-                    Tolerance=5,
-                    Limit=1
+                    Tolerance = 5,
+                    Limit = 1
                 },
                 ComplianceAssessment = new TypeResultComplianceAssessment
-                { 
+                {
                     Enabled = true,
-                    DecisionRole= TypeResultDecisionRoles.SimpleAcceptance_SimpleRejection,
-                    EnableLowerLimit= true,
-                    EnableUpperLimit= true,
-                    LowerLimit=-2.5,
-                    UpperLimit=2.5
+                    DecisionRole = TypeResultDecisionRoles.SimpleAcceptance_SimpleRejection,
+                    EnableLowerLimit = true,
+                    EnableUpperLimit = true,
+                    LowerLimit = -2.5,
+                    UpperLimit = 2.5
                 }
             };
             formula.Parameters = new List<TypeInputParameter>{
@@ -599,20 +599,20 @@ public class ModelController : ControllerBase
                 Name = "mx1",
                 Unit = "mg",
                 Distribution = new DistributionNormal(),
-                CapabilityProof = new TypeResultCapabilityProof 
-                { 
+                CapabilityProof = new TypeResultCapabilityProof
+                {
                     Enabled = true,
-                    Tolerance=0.04,
-                    Limit=3
+                    Tolerance = 0.04,
+                    Limit = 3
                 },
                 ComplianceAssessment = new TypeResultComplianceAssessment
-                { 
+                {
                     Enabled = true,
-                    DecisionRole= TypeResultDecisionRoles.StringentAcceptance_RelaxedRejection,
-                    EnableLowerLimit= true,
-                    EnableUpperLimit= true,
-                    LowerLimit= 0.98,
-                    UpperLimit= 1.02
+                    DecisionRole = TypeResultDecisionRoles.StringentAcceptance_RelaxedRejection,
+                    EnableLowerLimit = true,
+                    EnableUpperLimit = true,
+                    LowerLimit = 0.98,
+                    UpperLimit = 1.02
                 }
             };
             formula.Parameters = new List<TypeInputParameter>{
@@ -710,20 +710,20 @@ public class ModelController : ControllerBase
                 Name = "V201",
                 Unit = "mg",
                 Distribution = new DistributionNormal(),
-                CapabilityProof = new TypeResultCapabilityProof 
-                { 
+                CapabilityProof = new TypeResultCapabilityProof
+                {
                     Enabled = true,
-                    Tolerance= 0.16,
-                    Limit=1
+                    Tolerance = 0.16,
+                    Limit = 1
                 },
                 ComplianceAssessment = new TypeResultComplianceAssessment
-                { 
+                {
                     Enabled = true,
-                    DecisionRole= TypeResultDecisionRoles.RelaxedAcceptance_StringentRejection,
-                    EnableLowerLimit= true,
-                    EnableUpperLimit= true,
-                    LowerLimit= 0.88,
-                    UpperLimit= 1.12
+                    DecisionRole = TypeResultDecisionRoles.RelaxedAcceptance_StringentRejection,
+                    EnableLowerLimit = true,
+                    EnableUpperLimit = true,
+                    LowerLimit = 0.88,
+                    UpperLimit = 1.12
                 }
             };
             formula.Parameters = new List<TypeInputParameter>{
@@ -860,15 +860,15 @@ public class ModelController : ControllerBase
                 ComplianceAssessment = new TypeResultComplianceAssessment
                 {
                     Enabled = true,
-                    DecisionRole =  TypeResultDecisionRoles.StringentAcceptance_StringentRejection,
+                    DecisionRole = TypeResultDecisionRoles.StringentAcceptance_StringentRejection,
                     EnableLowerLimit = true,
                     LowerLimit = 0.88,
                     EnableUpperLimit = true,
                     UpperLimit = 1.12,
                 }
             };
-            formula.Value = "V201=(m21-0-mE+DmuB+DmLB+DmRB1+DmRB2+DmrB1+DmrB2+DmTDB)*(1000*(8000-(((0.34844*Pa_IND)+(Qa_IND)*(-0.00252*(ta_IND)+0.020582))"+
-                "/(ta_IND+273.15)))/(8000*((999.85308+0.0632693*tW-0.008523829*tW^2+0.00006943248*tW^3-0.0000003821216*tW^4)"+
+            formula.Value = "V201=(m21-0-mE+DmuB+DmLB+DmRB1+DmRB2+DmrB1+DmrB2+DmTDB)*(1000*(8000-(((0.34844*Pa_IND)+(Qa_IND)*(-0.00252*(ta_IND)+0.020582))" +
+                "/(ta_IND+273.15)))/(8000*((999.85308+0.0632693*tW-0.008523829*tW^2+0.00006943248*tW^3-0.0000003821216*tW^4)" +
                 "-(((0.34844*Pa_IND)+(Qa_IND)*(-0.00252*(ta_IND)+0.020582))/(ta_IND+273.15)))))*(1-0.00001*(td-20))";
             formula.Parameters = new List<TypeInputParameter>
             {
@@ -1176,6 +1176,242 @@ public class ModelController : ControllerBase
 
             var result = _mapper.Map<ModelDTO>(model);
 
+            return Ok(result);
+        }
+        else if (id == 5)
+        {
+            Model model = new Model();
+            model.Name = "Laboratory glassware — Graduated Pipette 10 ml (Scale 0.1)";
+            model.Description = "";
+
+            Formula formula = new Formula();
+            formula.Name = "V10";
+            formula.Value = "V10=(((I10l-0)+(DmB_CALE+DmB_CALF+DmB_RES_E+DmB_RES_F))/((0.001*(999.85308+0.0632693*(tW+DtW+tW_res)" +
+                "-0.008523829*(tW+DtW+tW_res)^2+0.00006943248*(tW+DtW+tW_res)^3-0.0000003821216*(tW+DtW+tW_res)^4))-(0.001*(((0.34844*(Pa_IND+DPa+Pa_res))+" +
+                "(Qa_IND+DQa+Qa_res)*(-0.00252*(ta_IND+Dta+ta_res)+0.020582))/(ta_IND+Dta+ta_res+273.15)))))*" +
+                "((pB-(0.001*(((0.34844*(Pa_IND+DPa+Pa_res))+(Qa_IND+DQa+Qa_res)*(-0.00252*(ta_IND+Dta+ta_res)+0.020582))/" +
+                "(ta_IND+Dta+ta_res+273.15))))/pB)*(1-0.00001*((tW+DtS)-20))+((a/2)*1)+DVevap";
+            formula.Result = new TypeResult
+            {
+                Name = "V10",
+                Unit = "ml",
+                Distribution = new DistributionNormal
+                {
+                    CoverageFactor = 2
+                },
+                CapabilityProof = new TypeResultCapabilityProof
+                {
+                    Enabled = true,
+                    Tolerance = 0.1,
+                    Limit = 3
+                },
+                ComplianceAssessment = new TypeResultComplianceAssessment
+                {
+                    Enabled = true,
+                    EnableLowerLimit = true,
+                    EnableUpperLimit = true,
+                    LowerLimit = 9.95,
+                    UpperLimit = 10.05,
+                    DecisionRole = TypeResultDecisionRoles.SimpleAcceptance_SimpleRejection
+                },
+            };
+            formula.Parameters = new List<TypeInputParameter>
+            {
+                new TypeA
+                {
+                    Name="I10l",
+                    Unit="g",
+                    UncertaintyEvaluation= TypeAUncertaintyEvaluations.Experimental,
+                    Observations=new List<double>
+                    {
+                        10.065,
+                        10.00025,
+                        10.056,
+                        10.039,
+                        10.025
+                    }
+                },  //I10l
+                new TypeBExpandedUncertainty
+                {
+                    Name="DmB_CALE",
+                    Unit="g",
+                    ExpandedUncertainty=0.00015,
+                    Distribution= new DistributionNormal
+                    {
+                        CoverageFactor=2
+                    },
+                    Value=0
+                }, //DmB_CALE
+                new TypeBExpandedUncertainty
+                {
+                    Name="DmB_CALF",
+                    Unit="g",
+                    ExpandedUncertainty=0.00018,
+                    Distribution= new DistributionNormal
+                    {
+                        CoverageFactor=2
+                    },
+                    Value=0
+                }, //DmB_CALF
+                new TypeBRectangularProbabilityDistribution
+                {
+                    Name="DmB_RES_E",
+                    Unit="g",
+                    Value=0,
+                    HalfWidthOfLimit=0.00005,
+                    RelativeErrorOfUncertainty=0
+                }, //DmB_RES_E
+                new TypeBRectangularProbabilityDistribution
+                {
+                    Name="DmB_RES_F",
+                    Unit="g",
+                    Value=0,
+                    HalfWidthOfLimit=0.00005,
+                    RelativeErrorOfUncertainty=0
+                }, //DmB_RES_F
+                new TypeBRectangularProbabilityDistribution
+                {
+                    Name="tW",
+                    Unit="°C",
+                    Value=20.5,
+                    HalfWidthOfLimit=0.04,
+                    RelativeErrorOfUncertainty=0
+                }, //tW
+                new TypeBExpandedUncertainty
+                {
+                    Name="DtW",
+                    Unit="°C",
+                    ExpandedUncertainty=0.01,
+                    Distribution= new DistributionNormal
+                    {
+                        CoverageFactor=2
+                    },
+                    Value=0
+                }, //DtW
+                new TypeBRectangularProbabilityDistribution
+                {
+                    Name="tW_res",
+                    Unit="°C",
+                    Value=0,
+                    HalfWidthOfLimit=0.005,
+                    RelativeErrorOfUncertainty=0
+                }, //tW_res
+                new TypeBRectangularProbabilityDistribution
+                {
+                    Name="Pa_IND",
+                    Unit="hPa",
+                    Value=1015,
+                    HalfWidthOfLimit=0.1,
+                    RelativeErrorOfUncertainty=0
+                }, //Pa_IND
+                new TypeBExpandedUncertainty
+                {
+                    Name="DPa",
+                    Unit="hPa",
+                    ExpandedUncertainty=0.1,
+                    Distribution= new DistributionNormal
+                    {
+                        CoverageFactor=2
+                    },
+                    Value=0
+                }, //DPa
+                new TypeBRectangularProbabilityDistribution
+                {
+                    Name="Pa_res",
+                    Unit="hPa",
+                    Value=0,
+                    HalfWidthOfLimit=0.1,
+                    RelativeErrorOfUncertainty=0
+                }, //Pa_res
+                new TypeBRectangularProbabilityDistribution
+                {
+                    Name="Qa_IND",
+                    Unit="%RH",
+                    Value=50,
+                    HalfWidthOfLimit=1,
+                    RelativeErrorOfUncertainty=0
+                }, //Qa_IND
+                new TypeBExpandedUncertainty
+                {
+                    Name="DQa",
+                    Unit="%RH",
+                    ExpandedUncertainty=1,
+                    Value=0
+                }, //DQa
+                new TypeBRectangularProbabilityDistribution
+                {
+                    Name="Qa_res",
+                    Unit="%RH",
+                    Value=0,
+                    HalfWidthOfLimit=0.1,
+                    RelativeErrorOfUncertainty=0
+                }, //Qa_res
+                new TypeBRectangularProbabilityDistribution
+                {
+                    Name="ta_IND",
+                    Unit="°C",
+                    Value=20,
+                    HalfWidthOfLimit=0.105,
+                    RelativeErrorOfUncertainty=0
+                }, //ta_IND
+                new TypeBExpandedUncertainty
+                {
+                    Name="Dta",
+                    Unit="°C",
+                    ExpandedUncertainty=0.1,
+                    Value=0
+                }, //Dta
+                new TypeBRectangularProbabilityDistribution
+                {
+                    Name="ta_res",
+                    Unit="°C",
+                    Value=0,
+                    HalfWidthOfLimit=0.005,
+                    RelativeErrorOfUncertainty=0
+                }, //ta_res
+                new TypeBExpandedUncertainty
+                {
+                    Name="pB",
+                    Unit="g/ml",
+                    ExpandedUncertainty=0.06,
+                    Value=7.96
+                }, //pB
+                new TypeBRectangularProbabilityDistribution
+                {
+                    Name="DtS",
+                    Unit="°C",
+                    Value=0,
+                    HalfWidthOfLimit=0.5,
+                    RelativeErrorOfUncertainty=0
+                }, //DtS
+                new TypeBTriangularProbabilityDistribution
+                {
+                    Name="a",
+                    Unit="ml",
+                    Value=0,
+                    HalfWidthOfLimit=0.025,
+                    RelativeErrorOfUncertainty=0
+                }, //a
+                new TypeBRectangularProbabilityDistribution
+                {
+                    Name="DVevap",
+                    Unit="ml",
+                    Value=0,
+                    HalfWidthOfLimit=0,
+                    RelativeErrorOfUncertainty=0
+                }, //DVevap
+            };
+            formula.MonteCarloSimulation = new MonteCarloSimulation
+            {
+                NumSamples = 220000,
+                Enabled = true,
+            };
+
+            model.Formules.Add(formula);
+
+            model.Regressions = new List<Regression>();
+
+            var result = _mapper.Map<ModelDTO>(model);
             return Ok(result);
         }
         return Ok("invalid 'id'");
